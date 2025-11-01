@@ -3,6 +3,8 @@ package lotto
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
+import org.assertj.core.api.Assertions.*
+
 
 class LottoTest {
     @Test
@@ -47,5 +49,29 @@ class LottoTest {
         assertDoesNotThrow {
             Lotto(listOf(1, 2, 3, 4, 5, 6))
         }
+    }
+
+    @Test
+    fun `0개 일치`() {
+        val thisLotto = Lotto(listOf(1, 2, 3, 4, 5, 6))
+        val otherLotto = Lotto(listOf(7, 8, 9, 10, 11, 12))
+
+        assertThat(thisLotto.getMatchCount(otherLotto)).isEqualTo(0)
+    }
+
+    @Test
+    fun `3개 일치`() {
+        val thisLotto = Lotto(listOf(1, 2, 3, 4, 5, 6))
+        val otherLotto = Lotto(listOf(4, 5, 6, 7, 8, 9))
+
+        assertThat(thisLotto.getMatchCount(otherLotto)).isEqualTo(3)
+    }
+
+    @Test
+    fun `6개 일치`() {
+        val thisLotto = Lotto(listOf(1, 2, 3, 4, 5, 6))
+        val otherLotto = Lotto(listOf(1, 2, 3, 4, 5, 6))
+
+        assertThat(thisLotto.getMatchCount(otherLotto)).isEqualTo(6)
     }
 }
