@@ -7,7 +7,11 @@ object LottoPublisher {
         val lottoCounts = money / 1000
 
         return List(lottoCounts) {
-            Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6))
+            createLotto()
         }
+    }
+
+    private fun createLotto(): Lotto {
+        return Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6))
     }
 }

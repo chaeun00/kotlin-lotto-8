@@ -6,13 +6,16 @@ object WinningNumberValidator {
 
         val numberStrings = input.split(",")
 
-        val numbers: List<Int>
+        val numbers = parseNumbers(numberStrings)
+
+        return Lotto(numbers)
+    }
+
+    private fun parseNumbers(numberStrings: List<String>): List<Int> {
         try {
-            numbers = numberStrings.map { it.trim().toInt() }
+            return numberStrings.map { it.trim().toInt() }
         } catch (e: NumberFormatException) {
             throw IllegalArgumentException("[ERROR] 당첨 번호는 공백 없는 숫자만 입력해야 합니다.")
         }
-
-        return Lotto(numbers)
     }
 }
