@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
 class BonusNumberTest {
-
     private val winningLotto = Lotto(listOf(1, 2, 3, 4, 5, 6))
 
     @Test

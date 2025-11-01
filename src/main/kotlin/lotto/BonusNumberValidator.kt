@@ -2,7 +2,6 @@ package lotto
 
 object BonusNumberValidator {
     fun validate(input: String?, lotto: Lotto): Int {
-
         val bonusNumber = input?.toIntOrNull()
             ?: throw IllegalArgumentException("[ERROR] 보너스 번호는 숫자를 입력해야 합니다.")
 
