@@ -17,4 +17,8 @@ class Lotto(private val numbers: List<Int>) {
     fun getMatchCount(otherLotto: Lotto): Int {
         return this.numbers.intersect(otherLotto.numbers).size
     }
+
+    fun getNumbers(): List<Int> {
+        return numbers
+    }
 }

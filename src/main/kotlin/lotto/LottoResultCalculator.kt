@@ -11,7 +11,7 @@ object LottoResultCalculator {
     }
 
     fun calculateStatistics(myLottos: List<Lotto>, winningLotto: Lotto, bonusNumber: Int): Map<Rank, Int> {
-        val ranks = myLottos.map { calculateRank( it, winningLotto, bonusNumber ) }
+        val ranks = myLottos.map { calculateRank(it, winningLotto, bonusNumber) }
         val stats = ranks.groupingBy { it }.eachCount()
         val allRanksMap = Rank.values().associateWith { 0 }
 
