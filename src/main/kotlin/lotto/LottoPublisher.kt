@@ -1,6 +1,9 @@
 package lotto
 
 import camp.nextstep.edu.missionutils.Randoms
+import lotto.Lotto.Companion.LOTTO_SIZE
+import lotto.Lotto.Companion.MAX_NUMBER
+import lotto.Lotto.Companion.MIN_NUMBER
 
 object LottoPublisher {
     fun publish(lottoCount: Int): List<Lotto> {
@@ -10,6 +13,12 @@ object LottoPublisher {
     }
 
     private fun createLotto(): Lotto {
-        return Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6))
+        return Lotto(
+            Randoms.pickUniqueNumbersInRange(
+            MIN_NUMBER,
+            MAX_NUMBER,
+            LOTTO_SIZE
+            )
+        )
     }
 }
